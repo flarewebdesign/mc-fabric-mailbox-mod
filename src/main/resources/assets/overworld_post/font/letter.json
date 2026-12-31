@@ -1,0 +1,49 @@
+{
+  "providers": [
+    {
+      "type": "space",
+      "advances": {
+        "\ue000": -72,
+        "\ue002": -118,
+        "\ue004": -160,
+        "\ue007": -1
+      }
+    },
+    {
+      "type": "bitmap",
+      "file": "overworld_post:font/stationery.png",
+      "height": 192,
+      "ascent": 27,
+      "chars": [
+        "\ue001"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "overworld_post:font/letter.png",
+      "height": 14,
+      "ascent": 10,
+      "chars": [
+        "\ue003"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "overworld_post:font/sheet0.png",
+      "height": 159,
+      "ascent": -13,
+      "chars": [
+        "\ue005"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "overworld_post:font/sheet1.png",
+      "height": 159,
+      "ascent": -13,
+      "chars": [
+        "\ue006"
+      ]
+    }
+  ]
+}

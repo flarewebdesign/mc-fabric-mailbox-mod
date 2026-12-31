@@ -1,0 +1,87 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.20.2'
+}
+
+group = 'com.flarewebdesign'
+// fabric.mod.json is the single source of the mod version.
+version = new groovy.json.JsonSlurper().parse(file('src/main/resources/fabric.mod.json')).version
+
+repositories { mavenCentral() }
+
+def prepare = tasks.register('prepareMailbox', Exec) {
+    inputs.files('build_support.py', 'art/bedrock_mailbox.py', 'art/png_writer.py', 'art/mailbox.png')
+    outputs.dirs('build/mods', 'build/bridge')
+    outputs.file('build/generated-assets.zip')
+    commandLine 'python', '-B', 'build_support.py'
+}
+
+dependencies {
+    implementation files(fileTree('build/mods') { include '*.jar' }).builtBy(prepare)
+    compileOnly files(fileTree('build/bridge') { include '*.jar' }).builtBy(prepare)
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.14.5'
+    testImplementation 'org.assertj:assertj-core:3.27.7'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.14.5'
+
+    minecraft 'com.mojang:minecraft:26.4.1'
+    implementation 'net.fabricmc:fabric-loader:0.20.1'
+    implementation 'net.fabricmc.fabric-api:fabric-api:0.170.1+26.4.1'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = 'UTF-8'
+    // JOML and Geyser omit optional annotation metadata. Keep every source lint fatal.
+    options.compilerArgs.addAll(['-proc:none', '-Xlint:all,-classfile', '-Werror'])
+}
+
+test { useJUnitPlatform() }
+
+processResources {
+    dependsOn prepare
+    from zipTree('build/generated-assets.zip')
+}
+
+jar {
+    from 'LICENSE', 'NOTICE'
+}
+
+def plainJar = tasks.register('plainJar', Jar) {
+    archiveClassifier = 'plain'
+    from sourceSets.main.output
+    from "LICENSE"
+    exclude 'assets/minecraft/shaders/**', 'overworld-post-stationery'
+}
+
+assemble.dependsOn plainJar
+
+tasks.register('verifyMailboxPackages', Exec) {
+    dependsOn jar, plainJar
+    commandLine 'python', '-B', 'tests/compat/verify_jars.py',
+            jar.archiveFile.get().asFile, plainJar.get().archiveFile.get().asFile,
+            '--classes', tasks.compileJava.destinationDirectory.get().asFile
+}
+
+check.dependsOn verifyMailboxPackages
+
+// Compile the lab harness so that the build catches errors in it. It is never packaged.
+sourceSets {
+    qa {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    }
+}
+
+check.dependsOn tasks.named('compileQaJava')
+
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'overworld_post_gametest'
+        enableGameTests = true
+        enableClientGameTests = false
+    }
+}

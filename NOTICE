@@ -1,0 +1,11 @@
+Overworld Post
+
+The standard JAR includes the Overworld Post recipient picker shader
+(assets/minecraft/shaders/core/text.vsh) under the project's MIT license.
+It uses the Minecraft text rendering interface. The client supplies the
+shader libraries at runtime. No Minecraft libraries are included.
+
+Minecraft and its assets remain subject to Mojang's terms.
+https://www.minecraft.net/en-us/eula
+
+Overworld Post is an unofficial mod, independent of Mojang and Microsoft.

@@ -1,0 +1,64 @@
+# Only source, documentation and build configuration are tracked.
+# Everything else in a checkout is local: servers, worlds, logs and build output.
+/*
+
+# Repository files
+!/.gitattributes
+!/.githooks/
+!/.gitignore
+!/AGENTS.md
+!/CHANGELOG.md
+!/CLAUDE.md
+!/CONTRIBUTING.md
+!/LICENSE
+!/NOTICE
+!/README.md
+!/SECURITY.md
+!/docs/
+!/standards/
+
+# GitHub configuration
+!/.github/
+/.github/*
+!/.github/dependabot.yml
+!/.github/pull_request_template.md
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/quality.yml
+!/.github/workflows/release.yml
+
+# Source, tests and tools
+!/art/
+/art/*
+!/art/__init__.py
+!/art/bedrock_mailbox.py
+!/art/draw_letter.py
+!/art/mailbox.png
+!/art/png_writer.py
+!/src/
+!/tests/
+!/tools/
+
+# Build configuration
+!/build.gradle
+!/build.py
+!/build_support.py
+!/gradle/
+/gradle/*
+!/gradle/wrapper/
+!/gradlew
+!/gradlew.bat
+!/pyproject.toml
+!/quality.py
+!/requirements-dev.txt
+!/settings.gradle
+
+# Never tracked, wherever they appear
+*.class
+*.jar
+*.log
+*.pem
+*.key
+.env*
+__pycache__/
+!/gradle/wrapper/gradle-wrapper.jar

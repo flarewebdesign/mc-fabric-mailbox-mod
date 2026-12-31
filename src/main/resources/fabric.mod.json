@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "overworld_post",
+  "version": "0.1.2",
+  "name": "Overworld Post",
+  "description": "Physical, shared mailboxes for letters and parcels, built on Fabric Mail.",
+  "authors": [
+    "flarewebdesign"
+  ],
+  "contact": {
+    "homepage": "https://github.com/flarewebdesign/mc-fabric-mailbox-mod",
+    "sources": "https://github.com/flarewebdesign/mc-fabric-mailbox-mod",
+    "issues": "https://github.com/flarewebdesign/mc-fabric-mailbox-mod/issues"
+  },
+  "license": "MIT",
+  "environment": "server",
+  "icon": "assets/overworld_post/icon.png",
+  "entrypoints": {
+    "main": [
+      "com.flarewebdesign.overworldpost.Post"
+    ]
+  },
+  "mixins": [
+    "overworld_post.mixins.json"
+  ],
+  "depends": {
+    "minecraft": "26.4.1",
+    "java": ">=25",
+    "fabricloader": ">=0.20.1",
+    "fabric-api": "*",
+    "fabricmail": "=2.2.2+26.4",
+    "polymer-core": ">=0.19.1",
+    "polymer-resource-pack": ">=0.19.1",
+    "polymer-virtual-entity": ">=0.19.1"
+  },
+  "suggests": {
+    "geyser-fabric": "*"
+  }
+}

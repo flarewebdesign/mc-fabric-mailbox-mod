@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:barrel",
+    "minecraft:copper_ingot",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "minecraft:barrel",
+    "components": {
+      "minecraft:custom_data": {
+        "overworld_post": "kit"
+      },
+      "minecraft:custom_model_data": {
+        "strings": ["overworld_post:mailbox_kit"]
+      },
+      "minecraft:item_name": {
+        "text": "Overworld Post Mailbox",
+        "color": "gold"
+      },
+      "minecraft:lore": [
+        {
+          "text": "Shared mailbox \u2022 Your mail stays private",
+          "color": "aqua",
+          "italic": false
+        }
+      ]
+    }
+  }
+}

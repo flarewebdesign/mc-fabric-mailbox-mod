@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"overworld_post_qa","version":"1.0.0","environment":"server","entrypoints":{"main":["com.flarewebdesign.overworldpost.PostTest"]},"mixins":["overworld_post_qa.mixins.json"],"depends":{"overworld_post":"*"}}

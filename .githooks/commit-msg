@@ -1,0 +1,10 @@
+#!/bin/sh
+# Checks the commit message format. Enable once per clone:
+#   git config core.hooksPath .githooks
+for python in python python3; do
+    if command -v "$python" >/dev/null 2>&1; then
+        exec "$python" -B tools/check_commit.py --message-file "$1"
+    fi
+done
+echo "Python 3.10 or newer is required to check the commit message." >&2
+exit 1
