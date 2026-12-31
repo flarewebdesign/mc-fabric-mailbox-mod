@@ -15,10 +15,10 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-3DA639)](LICENSE)
 ![Status: beta](https://img.shields.io/badge/status-beta-E5C07B)
 
+[Features](#features) · [Installation](#installation) · [Playing](#using-a-mailbox) · [Configuration](#configuration) · [Building](#building-from-source) · [Server guide](docs/server-admin.md) · [Contributing](CONTRIBUTING.md)
+
 <img src="docs/media/mail-arrives.gif" width="406" alt="The red flag on a garden mailbox drops when a letter is read and rises when new mail arrives.">
 <img src="docs/media/collect-parcel.gif" width="406" alt="A player opens a picnic parcel and selects Take all to collect bread, apples and honey bottles.">
-
-[Features](#features) · [Installation](#installation) · [Playing](#using-a-mailbox) · [Configuration](#configuration) · [Building](#building-from-source) · [Server guide](docs/server-admin.md) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
