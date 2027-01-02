@@ -69,6 +69,8 @@ final class Mailbox {
         part(Blocks.GOLD_BLOCK, -6, 7, 8.5f, 12, 4, 0.5f);
         part(block("black_concrete"), -5.5f, 7.5f, 9, 11, 3, 0.25f);
         part(block("white_concrete"), -4, 5, 9.25f, 8, 4, 0.25f);
+        envelopeFold(-1);
+        envelopeFold(1);
         part(block("red_concrete"), -1, 6, 9.5f, 2, 1, 0.25f);
         part(Blocks.GOLD_BLOCK, 8, 5.5f, 4, ARM_X - 8, 2.5f, 2.5f);
         lowPole = part(block("red_concrete"), ARM_X, 6, -4, 1, 1.5f, 10);
@@ -113,6 +115,25 @@ final class Mailbox {
 
     private static Block block(String id) {
         return BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(id));
+    }
+
+    private void envelopeFold(int side) {
+        float dx = -side * 3.375f;
+        float dy = -2.25f;
+        float length = (float) Math.hypot(dx, dy);
+        float width = 0.3125f;
+        // A display pivots at its corner. Center the strip on the crease before rotating it.
+        float inset = width / (2 * length);
+        var strip =
+                part(
+                        block("light_gray_stained_glass"),
+                        side * 3.875f + dy * inset,
+                        8.8125f - dx * inset,
+                        9.5f,
+                        length,
+                        width,
+                        0.0625f);
+        strip.setLeftRotation(new Quaternionf().rotateY(angle).rotateZ((float) Math.atan2(dy, dx)));
     }
 
     private BlockDisplayElement part(

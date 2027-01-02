@@ -4,6 +4,10 @@ All notable changes to Overworld Post are recorded here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+
+- The mailbox and its recipe icon show a faint envelope flap above the red seal.
+
 ## [0.1.2] - 2026-12-31
 
 **Beta for Minecraft Java 26.4.1 on Fabric.** Test on a copy of your world first.

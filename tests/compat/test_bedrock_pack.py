@@ -137,6 +137,24 @@ class MailboxPackTest(unittest.TestCase):
                 self.assertEqual((post["origin"], post["size"]), ([-3, -6, -3], [6, 6, 6]))
                 self.assertEqual(body, [part for part in standing if part != post])
 
+    def test_envelope_has_one_soft_flap_and_plain_lower_corners(self) -> None:
+        for name in ("mailbox", "mailbox_unread", "mailbox_barrel", "mailbox_barrel_unread"):
+            with self.subTest(name=name):
+                cubes = bedrock_mailbox.geometry(name)["bones"][0]["cubes"]
+                paper = next(cube for cube in cubes if cube["size"] == [8, 4, 0.25])
+                front = paper["uv"]["north"]
+                u, v = front["uv"]
+                self.assertEqual(front["uv_size"], [24, 12])
+                # The flap blends into both paper shades. Nothing crosses the bottom corners.
+                for x, y in ((0, 0), (3, 2), (6, 4), (9, 6)):
+                    for column in (x, 23 - x):
+                        fold = bedrock_mailbox.texel(u + column, v + y)
+                        self.assertIn(fold.hex(), ("ddd5c8", "e3d9cd"))
+                for row in range(9, 12):
+                    for column in range(24):
+                        color = bedrock_mailbox.texel(u + column, v + row)
+                        self.assertIn(color.hex(), ("f7f1e6", "fff7ed"))
+
     def test_standing_roof_covers_collision_in_both_flag_states(self) -> None:
         for suffix in ("", "_unread"):
             cubes = bedrock_mailbox.geometry("mailbox" + suffix)["bones"][0]["cubes"]

@@ -12,7 +12,7 @@ else:
     # Preserve direct invocations such as python -B art/bedrock_mailbox.py.
     from png_writer import png
 
-VERSION = [0, 1, 6]
+VERSION = [0, 1, 8]
 PACK_ID = "00c9a8b8-8e19-44c1-9ea0-8336dff2cfa7"
 PROJECT_ICON = Path(__file__).with_name("mailbox.png")
 MATERIALS = {
@@ -25,6 +25,9 @@ MATERIALS = {
     "red": ("991e18", "bc2821", "d53525", "e3422b"),
 }
 TILES = tuple(MATERIALS)
+# The lower half of the paper swatch holds the front at three texels per model unit.
+ENVELOPE_UV = (33, 49)
+ENVELOPE_SIZE = (24, 12)
 
 
 class Face(TypedDict):
@@ -52,6 +55,13 @@ class Geometry(TypedDict):
 def texel(x: int, y: int) -> bytes:
     tile = x // 32 + y // 32 * 4
     kind = TILES[tile % len(TILES)]
+    fold = False
+    if kind == "paper" and y >= ENVELOPE_UV[1]:
+        column, row = x - ENVELOPE_UV[0], y - ENVELOPE_UV[1]
+        edge = min(column, ENVELOPE_SIZE[0] - 1 - column)
+        fold = edge >= 0 and abs(3 * row - 2 * edge) <= 2
+        # Keep the original 8-by-4 paper grain under the higher-resolution flap.
+        x, y = 33 + column // 3, 33 + row // 3
     if kind in ("spruce", "oak"):
         shade = ((x * 19 ^ y // 5 * 7) + (x // 3) * 5) % 4
     elif kind == "copper":
@@ -59,7 +69,11 @@ def texel(x: int, y: int) -> bytes:
         shade = (0, 3)[seam] if seam < 2 else 1 + (x * 3 + y // 2) % 2
     else:
         shade = 1 + (x // 4 + y // 5) % 2
-    return bytes.fromhex(MATERIALS[kind][shade])
+    color = bytes.fromhex(MATERIALS[kind][shade])
+    if fold:
+        ink = bytes.fromhex("a19483")
+        return bytes(round(a + (b - a) * 0.7) for a, b in zip(ink, color, strict=True))
+    return color
 
 
 def atlas() -> bytes:
@@ -82,6 +96,8 @@ def cube(
         w = depth if side in ("west", "east") else width
         h = depth if side in ("up", "down") else height
         faces[side] = {"uv": uv, "uv_size": [max(1, w), max(1, h)]}
+    if material == "paper":
+        faces["north"] = {"uv": list(ENVELOPE_UV), "uv_size": list(ENVELOPE_SIZE)}
     # Bedrock geometry faces north. Mailbox.java builds the front on +Z.
     return {"origin": [x, y, -z - depth], "size": [width, height, depth], "uv": faces}
 
@@ -140,7 +156,9 @@ def icon_pixel(cubes: list[Cube], px: float, py: float) -> bytes:
         nearest = hit
         across, down, back = px + hit / 2 - x, y + h - py - hit / 5, front - hit
         if hit == front:
-            surface = part["uv"]["north"], across, down, 1.0
+            face = part["uv"]["north"]
+            uv_width, uv_height = face["uv_size"]
+            surface = face, across * uv_width / w, down * uv_height / h, 1.0
         elif hit == right:
             surface = part["uv"]["east"], back, down, 0.74
         else:
