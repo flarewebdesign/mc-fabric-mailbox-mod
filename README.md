@@ -20,6 +20,8 @@
 <img src="docs/media/mail-arrives.gif" width="406" alt="The red flag on a garden mailbox drops when a letter is read and rises when new mail arrives.">
 <img src="docs/media/collect-parcel.gif" width="406" alt="A player opens a picnic parcel and selects Take all to collect bread, apples and honey bottles.">
 
+[Watch a player write and send a letter in Java Edition](#writing-a-letter)
+
 </div>
 
 ---
@@ -117,6 +119,10 @@ Right-click a mailbox to open your inbox. Choose **Write Letter**, or sneak and 
 - **Search / Filter** shows all, unread, read, parcel or sent mail. You can search by player, subject or message, or jump to a page. **Inbox** clears the filter.
 
 ### Writing a letter
+
+<p align="center">
+  <img src="docs/media/write-letter.gif" width="840" alt="A player searches for a recipient by name, writes a letter about a picnic, reviews it and selects Send.">
+</p>
 
 1. **Choose a recipient.** Start typing a name in **To** and click a match. Up to three matches appear on the page, including offline players. **List ↑ ↓** shows all of them and works from the keyboard with the arrow keys or Tab, then Enter.
 2. **Write.** Add a subject and message in plain text. Minecraft formatting symbols (`§`) are removed, and you are shown a warning so you can check the text.
